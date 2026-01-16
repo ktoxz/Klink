@@ -122,11 +122,13 @@ function loadSettingsData() {
     const settingsAvatarUrl = document.getElementById('settingsAvatarUrl');
     const settingsCoverColor = document.getElementById('settingsCoverColor');
     const settingsPublic = document.getElementById('settingsPublic');
+    const settingsReadme = document.getElementById('settingsReadme');
 
     if (settingsBio) settingsBio.value = currentUser.bio || '';
     if (settingsAvatarUrl) settingsAvatarUrl.value = currentUser.avatarUrl || '';
     if (settingsCoverColor) settingsCoverColor.value = currentUser.coverColor || '#6366f1';
     if (settingsPublic) settingsPublic.checked = currentUser.isPublic;
+    if (settingsReadme) settingsReadme.value = currentUser.readme || '';
 
     // Load social links
     const socialLinks = typeof currentUser.socialLinks === 'string'
@@ -137,10 +139,15 @@ function loadSettingsData() {
     if (socialWebsite) {
         socialWebsite.value = socialLinks.website || '';
         document.getElementById('socialFacebook').value = socialLinks.facebook || '';
+        document.getElementById('socialYoutube').value = socialLinks.youtube || '';
         document.getElementById('socialTwitter').value = socialLinks.twitter || '';
         document.getElementById('socialInstagram').value = socialLinks.instagram || '';
         document.getElementById('socialLinkedin').value = socialLinks.linkedin || '';
         document.getElementById('socialGithub').value = socialLinks.github || '';
+        document.getElementById('socialTiktok').value = socialLinks.tiktok || '';
+        document.getElementById('socialDiscord').value = socialLinks.discord || '';
+        document.getElementById('socialTelegram').value = socialLinks.telegram || '';
+        document.getElementById('socialEmail').value = socialLinks.email || '';
     }
 
     // Select current theme
@@ -158,10 +165,15 @@ async function saveSettings() {
     const socialLinks = {
         website: document.getElementById('socialWebsite')?.value || '',
         facebook: document.getElementById('socialFacebook')?.value || '',
+        youtube: document.getElementById('socialYoutube')?.value || '',
         twitter: document.getElementById('socialTwitter')?.value || '',
         instagram: document.getElementById('socialInstagram')?.value || '',
         linkedin: document.getElementById('socialLinkedin')?.value || '',
-        github: document.getElementById('socialGithub')?.value || ''
+        github: document.getElementById('socialGithub')?.value || '',
+        tiktok: document.getElementById('socialTiktok')?.value || '',
+        discord: document.getElementById('socialDiscord')?.value || '',
+        telegram: document.getElementById('socialTelegram')?.value || '',
+        email: document.getElementById('socialEmail')?.value || ''
     };
 
     const selectedTheme = document.querySelector('.theme-option.selected')?.dataset.theme || 'default';
@@ -169,6 +181,7 @@ async function saveSettings() {
     const data = {
         displayName: document.getElementById('settingsDisplayName').value,
         bio: document.getElementById('settingsBio')?.value || '',
+        readme: document.getElementById('settingsReadme')?.value || '',
         avatarUrl: document.getElementById('settingsAvatarUrl')?.value || '',
         coverColor: document.getElementById('settingsCoverColor')?.value || '#6366f1',
         theme: selectedTheme,

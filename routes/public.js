@@ -55,7 +55,7 @@ router.get('/:username/data', (req, res) => {
         const username = req.params.username.toLowerCase();
 
         const user = db.prepare(`
-            SELECT id, username, display_name, bio, avatar_url, cover_color, theme, social_links, is_public, created_at 
+            SELECT id, username, display_name, bio, readme, avatar_url, cover_color, theme, social_links, is_public, created_at 
             FROM users WHERE username = ?
         `).get(username);
 
@@ -108,6 +108,7 @@ router.get('/:username/data', (req, res) => {
                 username: user.username,
                 displayName: user.display_name,
                 bio: user.bio,
+                readme: user.readme,
                 avatarUrl: user.avatar_url,
                 coverColor: user.cover_color,
                 theme: user.theme,

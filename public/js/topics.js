@@ -1,7 +1,9 @@
 // Topics Page JavaScript
 
-// Page-specific init
+// Page-specific init - called after common data is loaded
 function pageInit() {
+    // Topics already loaded by common.js loadCommonData()
+    // Just need to render
     renderTopicsGrid();
 }
 
@@ -10,6 +12,11 @@ function pageReload() {
     loadTopics().then(() => {
         renderTopicsGrid();
     });
+}
+
+// Called by common.js after topics are loaded
+function onTopicsLoaded() {
+    renderTopicsGrid();
 }
 
 // Render topics grid

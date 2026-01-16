@@ -119,7 +119,7 @@ router.get('/me', (req, res) => {
     }
 
     const user = db.prepare(`
-        SELECT id, username, display_name, bio, avatar_url, cover_color, theme, social_links, is_public, created_at 
+        SELECT id, username, display_name, bio, readme, avatar_url, cover_color, theme, social_links, is_public, created_at 
         FROM users WHERE id = ?
     `).get(req.session.userId);
 
@@ -133,6 +133,7 @@ router.get('/me', (req, res) => {
             username: user.username,
             displayName: user.display_name,
             bio: user.bio,
+            readme: user.readme,
             avatarUrl: user.avatar_url,
             coverColor: user.cover_color,
             theme: user.theme,
@@ -150,7 +151,7 @@ router.put('/settings', (req, res) => {
     }
 
     try {
-        const { displayName, bio, avatarUrl, coverColor, theme, socialLinks, isPublic, currentPassword, newPassword } = req.body;
+        const { displayName, bio, readme, avatarUrl, coverColor, theme, socialLinks, isPublic, currentPassword, newPassword } = req.body;
 
         // Build update query dynamically
         const updates = [];
@@ -163,6 +164,10 @@ router.put('/settings', (req, res) => {
         if (bio !== undefined) {
             updates.push('bio = ?');
             params.push(bio);
+        }
+        if (readme !== undefined) {
+            updates.push('readme = ?');
+            params.push(readme);
         }
         if (avatarUrl !== undefined) {
             updates.push('avatar_url = ?');

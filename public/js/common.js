@@ -23,12 +23,7 @@ async function checkAuth() {
 
         currentUser = data.user;
         updateUserInfo();
-        loadCommonData();
-
-        // Call page-specific init if exists
-        if (typeof pageInit === 'function') {
-            pageInit();
-        }
+        await loadCommonData(); // Wait for data to load, pageInit called inside
     } catch (error) {
         window.location.href = '/';
     }
@@ -56,6 +51,11 @@ async function loadCommonData() {
         loadPages(),
         loadTopics()
     ]);
+
+    // Call page-specific init after data is loaded
+    if (typeof pageInit === 'function') {
+        pageInit();
+    }
 }
 
 // Load pages

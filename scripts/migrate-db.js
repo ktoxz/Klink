@@ -31,7 +31,8 @@ const newColumns = [
     { name: 'avatar_url', type: 'TEXT' },
     { name: 'cover_color', type: "TEXT DEFAULT '#6366f1'" },
     { name: 'theme', type: "TEXT DEFAULT 'default'" },
-    { name: 'social_links', type: 'TEXT' }
+    { name: 'social_links', type: 'TEXT' },
+    { name: 'readme', type: 'TEXT' }
 ];
 
 for (const col of newColumns) {
