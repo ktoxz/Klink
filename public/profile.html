@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile - KLink</title>
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔗</text></svg>">
+    <link rel="stylesheet" href="/css/style.css">
+    <style>
+        /* Profile Themes */
+        .profile-app {
+            min-height: 100vh;
+        }
+
+        /* Default Theme */
+        .profile-app.theme-default .profile-header {
+            background: linear-gradient(135deg, var(--profile-color) 0%, color-mix(in srgb, var(--profile-color) 80%, black) 100%);
+        }
+
+        /* Minimal Theme */
+        .profile-app.theme-minimal {
+            background: #f9fafb;
+        }
+
+        .profile-app.theme-minimal .profile-header {
+            background: white;
+            color: var(--gray-900);
+            border-bottom: 1px solid var(--gray-200);
+        }
+
+        .profile-app.theme-minimal .profile-username {
+            color: var(--gray-500);
+        }
+
+        /* Dark Theme */
+        .profile-app.theme-dark {
+            background: #111827;
+        }
+
+        .profile-app.theme-dark .profile-header {
+            background: linear-gradient(135deg, #1f2937 0%, #374151 100%);
+        }
+
+        .profile-app.theme-dark .profile-container {
+            color: white;
+        }
+
+        .profile-app.theme-dark .link-card {
+            background: #1f2937;
+            border-color: #374151;
+            color: white;
+        }
+
+        .profile-app.theme-dark .link-title {
+            color: white;
+        }
+
+        .profile-app.theme-dark .link-url,
+        .profile-app.theme-dark .link-stats,
+        .profile-app.theme-dark .link-description {
+            color: #9ca3af;
+        }
+
+        .profile-app.theme-dark .search-box input {
+            background: #1f2937;
+            border-color: #374151;
+            color: white;
+        }
+
+        .profile-app.theme-dark .profile-tab {
+            color: #9ca3af;
+        }
+
+        .profile-app.theme-dark .profile-tab.active {
+            background: var(--profile-color);
+            color: white;
+        }
+
+        /* Gradient Theme */
+        .profile-app.theme-gradient .profile-header {
+            background: linear-gradient(135deg, var(--profile-color) 0%, #ec4899 50%, #f59e0b 100%);
+        }
+
+        /* Profile Bio */
+        .profile-bio {
+            margin-top: 0.75rem;
+            opacity: 0.9;
+            max-width: 400px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Social Links */
+        .profile-social-links {
+            display: flex;
+            gap: 0.75rem;
+            justify-content: center;
+            margin-top: 1rem;
+        }
+
+        .social-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            color: white;
+            font-size: 1.25rem;
+            transition: var(--transition);
+        }
+
+        .social-link:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: scale(1.1);
+        }
+
+        .profile-app.theme-minimal .social-link {
+            background: var(--gray-100);
+            color: var(--gray-600);
+        }
+
+        .profile-app.theme-minimal .social-link:hover {
+            background: var(--profile-color);
+            color: white;
+        }
+
+        /* Custom Avatar */
+        .profile-avatar-img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid white;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="profileApp" class="profile-app theme-default" style="--profile-color: #6366f1;">
+        <!-- Header -->
+        <div class="profile-header">
+            <a href="/" style="position: absolute; top: 1rem; left: 1rem; color: white; opacity: 0.8;">
+                🔗 KLink
+            </a>
+            <div id="profileAvatarContainer">
+                <div class="profile-avatar" id="profileAvatar">U</div>
+            </div>
+            <h1 class="profile-name" id="profileName">User</h1>
+            <p class="profile-username" id="profileUsername">@user</p>
+            <p class="profile-bio" id="profileBio" style="display: none;"></p>
+            <div class="profile-social-links" id="profileSocialLinks" style="display: none;"></div>
+        </div>
+
+        <!-- Content -->
+        <div class="profile-container">
+            <!-- Search and Filter -->
+            <div style="display: flex; gap: 1rem; margin-bottom: 1.5rem; flex-wrap: wrap; align-items: center;">
+                <div class="search-box" style="flex: 1; min-width: 200px;">
+                    <input type="text" id="searchInput" placeholder="Tìm kiếm links..." oninput="handleSearch()">
+                </div>
+            </div>
+
+            <!-- Topics Filter -->
+            <div class="topics-filter" id="topicsFilter">
+                <!-- Topics will be loaded here -->
+            </div>
+
+            <!-- Pages Tabs -->
+            <div class="profile-tabs" id="pageTabs">
+                <!-- Page tabs will be loaded here -->
+            </div>
+
+            <!-- Links Grid -->
+            <div class="links-grid" id="linksGrid">
+                <div class="loading">
+                    <div class="spinner"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- View Link Modal -->
+    <div id="viewLinkModal" class="modal">
+        <div class="modal-content" style="max-width: 600px;">
+            <button class="modal-close" onclick="closeModal('viewLinkModal')">&times;</button>
+            <h2 id="viewLinkTitle">Link Title</h2>
+            <a href="#" id="viewLinkUrl" target="_blank" style="color: var(--primary); word-break: break-all;">URL</a>
+            <p id="viewLinkDescription" style="margin: 1rem 0; color: var(--gray-600);"></p>
+            <div id="viewLinkTopics" style="margin-bottom: 1rem;"></div>
+            <div id="viewLinkArticle" class="article-preview" style="display: none;"></div>
+            <div style="margin-top: 1rem; display: flex; gap: 0.5rem;">
+                <a id="viewLinkOpen" href="#" target="_blank" class="btn btn-primary" onclick="trackClick()">Mở Link</a>
+                <button class="btn btn-secondary" onclick="closeModal('viewLinkModal')">Đóng</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let profileData = null;
+        let currentPageSlug = null;
+        let selectedTopicId = null;
+        let searchQuery = '';
+        let currentLinkId = null;
+
+        // Get username from URL
+        const pathParts = window.location.pathname.split('/').filter(p => p);
+        const username = pathParts[1]; // /u/username
+        const pageSlug = pathParts[2]; // /u/username/page-slug
+
+        // Load profile data
+        async function loadProfile() {
+            try {
+                const response = await fetch(`/u/${username}/data`);
+
+                if (!response.ok) {
+                    if (response.status === 403) {
+                        document.getElementById('profileApp').innerHTML = `
+                            <div style="display: flex; justify-content: center; align-items: center; height: 100vh; text-align: center;">
+                                <div>
+                                    <h1 style="font-size: 4rem; margin-bottom: 1rem;">🔒</h1>
+                                    <h2>Trang cá nhân riêng tư</h2>
+                                    <p style="color: var(--gray-500); margin-bottom: 1rem;">Người dùng này đã đặt trang của họ ở chế độ riêng tư.</p>
+                                    <a href="/" class="btn btn-primary">Về trang chủ</a>
+                                </div>
+                            </div>
+                        `;
+                        return;
+                    }
+                    throw new Error('Failed to load profile');
+                }
+
+                profileData = await response.json();
+
+                // Apply theme
+                const app = document.getElementById('profileApp');
+                const theme = profileData.user.theme || 'default';
+                app.className = `profile-app theme-${theme}`;
+                app.style.setProperty('--profile-color', profileData.user.coverColor || '#6366f1');
+
+                // Update header
+                document.getElementById('profileName').textContent = profileData.user.displayName || profileData.user.username;
+                document.getElementById('profileUsername').textContent = '@' + profileData.user.username;
+                document.title = `${profileData.user.displayName || profileData.user.username} - KLink`;
+
+                // Avatar
+                if (profileData.user.avatarUrl) {
+                    document.getElementById('profileAvatarContainer').innerHTML = `
+                        <img src="${profileData.user.avatarUrl}" class="profile-avatar-img" alt="Avatar" 
+                             onerror="this.outerHTML='<div class=\\'profile-avatar\\'>${(profileData.user.displayName || profileData.user.username).charAt(0).toUpperCase()}</div>'">
+                    `;
+                } else {
+                    document.getElementById('profileAvatar').textContent = (profileData.user.displayName || profileData.user.username).charAt(0).toUpperCase();
+                }
+
+                // Bio
+                if (profileData.user.bio) {
+                    document.getElementById('profileBio').textContent = profileData.user.bio;
+                    document.getElementById('profileBio').style.display = 'block';
+                }
+
+                // Social Links
+                renderSocialLinks();
+
+                // Render components
+                renderTopicsFilter();
+                renderPageTabs();
+
+                // Set initial page
+                if (pageSlug) {
+                    currentPageSlug = pageSlug;
+                } else if (profileData.pages.length > 0) {
+                    currentPageSlug = profileData.pages[0].slug;
+                }
+
+                updateActiveTab();
+                renderLinks();
+            } catch (error) {
+                console.error('Error loading profile:', error);
+                document.getElementById('linksGrid').innerHTML = `
+                    <div class="empty-state" style="grid-column: 1 / -1;">
+                        <div class="empty-state-icon">😕</div>
+                        <h3>Không thể tải dữ liệu</h3>
+                        <p>Có lỗi xảy ra khi tải trang</p>
+                    </div>
+                `;
+            }
+        }
+
+        function renderSocialLinks() {
+            const container = document.getElementById('profileSocialLinks');
+            let socialLinks = {};
+
+            try {
+                socialLinks = typeof profileData.user.socialLinks === 'string'
+                    ? JSON.parse(profileData.user.socialLinks || '{}')
+                    : (profileData.user.socialLinks || {});
+            } catch (e) {
+                socialLinks = {};
+            }
+
+            const links = [];
+
+            if (socialLinks.website) {
+                links.push(`<a href="${socialLinks.website}" target="_blank" class="social-link" title="Website">🌐</a>`);
+            }
+            if (socialLinks.facebook) {
+                links.push(`<a href="https://facebook.com/${socialLinks.facebook}" target="_blank" class="social-link" title="Facebook">📘</a>`);
+            }
+            if (socialLinks.twitter) {
+                links.push(`<a href="https://twitter.com/${socialLinks.twitter}" target="_blank" class="social-link" title="Twitter">🐦</a>`);
+            }
+            if (socialLinks.instagram) {
+                links.push(`<a href="https://instagram.com/${socialLinks.instagram}" target="_blank" class="social-link" title="Instagram">📸</a>`);
+            }
+            if (socialLinks.linkedin) {
+                links.push(`<a href="https://linkedin.com/in/${socialLinks.linkedin}" target="_blank" class="social-link" title="LinkedIn">💼</a>`);
+            }
+            if (socialLinks.github) {
+                links.push(`<a href="https://github.com/${socialLinks.github}" target="_blank" class="social-link" title="GitHub">🐙</a>`);
+            }
+
+            if (links.length > 0) {
+                container.innerHTML = links.join('');
+                container.style.display = 'flex';
+            }
+        }
+
+        function renderTopicsFilter() {
+            const container = document.getElementById('topicsFilter');
+
+            container.innerHTML = `
+                <div class="topic-tag ${!selectedTopicId ? 'active' : ''}" onclick="filterByTopic(null)" style="background: var(--gray-200); color: var(--gray-700);">
+                    Tất cả
+                </div>
+                ${profileData.topics.map(topic => `
+                    <div class="topic-tag ${selectedTopicId === topic.id ? 'active' : ''}" 
+                         onclick="filterByTopic(${topic.id})"
+                         style="background: ${topic.color}20; color: ${topic.color};">
+                        <span class="topic-dot" style="background: ${topic.color};"></span>
+                        ${escapeHtml(topic.name)}
+                    </div>
+                `).join('')}
+            `;
+        }
+
+        function renderPageTabs() {
+            const container = document.getElementById('pageTabs');
+
+            container.innerHTML = profileData.pages.map(page => `
+                <button class="profile-tab ${currentPageSlug === page.slug ? 'active' : ''}" 
+                        onclick="switchPage('${page.slug}')">
+                    📄 ${escapeHtml(page.title)}
+                </button>
+            `).join('');
+        }
+
+        function updateActiveTab() {
+            document.querySelectorAll('.profile-tab').forEach(tab => {
+                tab.classList.toggle('active', tab.onclick.toString().includes(currentPageSlug));
+            });
+        }
+
+        function renderLinks() {
+            const container = document.getElementById('linksGrid');
+            const currentPage = profileData.pages.find(p => p.slug === currentPageSlug);
+
+            if (!currentPage) {
+                container.innerHTML = `
+                    <div class="empty-state" style="grid-column: 1 / -1;">
+                        <div class="empty-state-icon">📄</div>
+                        <h3>Không tìm thấy trang</h3>
+                    </div>
+                `;
+                return;
+            }
+
+            let links = currentPage.links || [];
+
+            // Filter by topic
+            if (selectedTopicId) {
+                links = links.filter(link =>
+                    link.topics && link.topics.some(t => t.id === selectedTopicId)
+                );
+            }
+
+            // Filter by search
+            if (searchQuery) {
+                const query = searchQuery.toLowerCase();
+                links = links.filter(link =>
+                    link.title.toLowerCase().includes(query) ||
+                    (link.description && link.description.toLowerCase().includes(query)) ||
+                    link.url.toLowerCase().includes(query)
+                );
+            }
+
+            if (links.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state" style="grid-column: 1 / -1;">
+                        <div class="empty-state-icon">🔗</div>
+                        <h3>Không có link nào</h3>
+                        <p>${searchQuery || selectedTopicId ? 'Thử thay đổi bộ lọc' : 'Trang này chưa có link nào'}</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = links.map(link => `
+                <div class="link-card" onclick="viewLink(${link.id})" style="cursor: pointer;">
+                    <div class="link-card-header">
+                        <div class="link-favicon">
+                            ${link.favicon
+                    ? `<img src="${link.favicon}" alt="" onerror="this.parentElement.innerHTML='🔗'">`
+                    : '🔗'}
+                        </div>
+                        <div class="link-info">
+                            <div class="link-title">${escapeHtml(link.title)}</div>
+                            <div class="link-url">${escapeHtml(truncateUrl(link.url))}</div>
+                        </div>
+                    </div>
+                    ${link.description ? `
+                        <div class="link-card-body">
+                            <div class="link-description">${escapeHtml(link.description)}</div>
+                        </div>
+                    ` : ''}
+                    ${link.topics && link.topics.length > 0 ? `
+                        <div class="link-card-body">
+                            <div class="link-topics">
+                                ${link.topics.map(t => `
+                                    <span class="link-topic" style="background: ${t.color}20; color: ${t.color};">
+                                        ${escapeHtml(t.name)}
+                                    </span>
+                                `).join('')}
+                            </div>
+                        </div>
+                    ` : ''}
+                    <div class="link-card-footer">
+                        <div class="link-stats">
+                            👆 ${link.click_count || 0} clicks
+                        </div>
+                        <div class="link-actions">
+                            <button onclick="event.stopPropagation(); openLink(${link.id}, '${escapeHtml(link.url)}')" title="Mở link">🔗</button>
+                            ${link.short_code ? `
+                                <button onclick="event.stopPropagation(); copyToClipboard('${window.location.origin}/s/${link.short_code}')" title="Copy link rút gọn">📋</button>
+                            ` : ''}
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function switchPage(slug) {
+            currentPageSlug = slug;
+            updateActiveTab();
+            renderLinks();
+
+            // Update URL without reload
+            const newUrl = `/u/${username}/${slug}`;
+            window.history.pushState({}, '', newUrl);
+        }
+
+        function filterByTopic(topicId) {
+            selectedTopicId = topicId;
+            renderTopicsFilter();
+            renderLinks();
+        }
+
+        let searchTimeout;
+        function handleSearch() {
+            clearTimeout(searchTimeout);
+            searchTimeout = setTimeout(() => {
+                searchQuery = document.getElementById('searchInput').value;
+                renderLinks();
+            }, 300);
+        }
+
+        function viewLink(linkId) {
+            const currentPage = profileData.pages.find(p => p.slug === currentPageSlug);
+            const link = currentPage?.links?.find(l => l.id === linkId);
+
+            if (!link) return;
+
+            currentLinkId = linkId;
+
+            document.getElementById('viewLinkTitle').textContent = link.title;
+            document.getElementById('viewLinkUrl').href = link.url;
+            document.getElementById('viewLinkUrl').textContent = link.url;
+            document.getElementById('viewLinkDescription').textContent = link.description || '';
+            document.getElementById('viewLinkOpen').href = link.url;
+
+            // Topics
+            const topicsHtml = link.topics && link.topics.length > 0
+                ? link.topics.map(t => `<span class="link-topic" style="background: ${t.color}20; color: ${t.color};">${escapeHtml(t.name)}</span>`).join('')
+                : '';
+            document.getElementById('viewLinkTopics').innerHTML = topicsHtml;
+
+            // Article
+            const articleEl = document.getElementById('viewLinkArticle');
+            if (link.article) {
+                articleEl.textContent = link.article;
+                articleEl.style.display = 'block';
+            } else {
+                articleEl.style.display = 'none';
+            }
+
+            document.getElementById('viewLinkModal').classList.add('active');
+        }
+
+        async function openLink(linkId, url) {
+            // Track click
+            try {
+                await fetch(`/u/click/${linkId}`, { method: 'POST' });
+            } catch (e) { }
+
+            window.open(url, '_blank');
+        }
+
+        async function trackClick() {
+            if (currentLinkId) {
+                try {
+                    await fetch(`/u/click/${currentLinkId}`, { method: 'POST' });
+                } catch (e) { }
+            }
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+        }
+
+        function copyToClipboard(text) {
+            navigator.clipboard.writeText(text).then(() => {
+                alert('Đã copy link rút gọn!');
+            }).catch(() => {
+                const input = document.createElement('input');
+                input.value = text;
+                document.body.appendChild(input);
+                input.select();
+                document.execCommand('copy');
+                document.body.removeChild(input);
+                alert('Đã copy link rút gọn!');
+            });
+        }
+
+        function escapeHtml(text) {
+            if (!text) return '';
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        function truncateUrl(url) {
+            try {
+                const urlObj = new URL(url);
+                return urlObj.hostname + (urlObj.pathname.length > 30 ? urlObj.pathname.substring(0, 30) + '...' : urlObj.pathname);
+            } catch {
+                return url.length > 50 ? url.substring(0, 50) + '...' : url;
+            }
+        }
+
+        // Close modal on backdrop click
+        document.querySelectorAll('.modal').forEach(modal => {
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    modal.classList.remove('active');
+                }
+            });
+        });
+
+        // Load on page load
+        loadProfile();
+    </script>
+</body>
+
+</html>

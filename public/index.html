@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KLink - Link Holder</title>
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔗</text></svg>">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+    <div class="landing-container">
+        <!-- Hero Section -->
+        <header class="hero">
+            <nav class="navbar">
+                <div class="logo">
+                    <span class="logo-icon">🔗</span>
+                    <span class="logo-text">KLink</span>
+                </div>
+                <div class="nav-actions">
+                    <button class="btn btn-ghost" onclick="showLoginModal()">Đăng nhập</button>
+                    <button class="btn btn-primary" onclick="showRegisterModal()">Đăng ký</button>
+                </div>
+            </nav>
+
+            <div class="hero-content">
+                <h1>Quản lý link của bạn<br><span class="gradient-text">một cách thông minh</span></h1>
+                <p class="hero-description">
+                    KLink giúp bạn lưu trữ, phân loại và chia sẻ các link yêu thích.
+                    Tạo trang cá nhân, rút gọn URL và truy cập dễ dàng từ mọi nơi.
+                </p>
+                <div class="hero-actions">
+                    <button class="btn btn-primary btn-lg" onclick="showRegisterModal()">
+                        Bắt đầu miễn phí
+                    </button>
+                    <a href="#features" class="btn btn-outline btn-lg">
+                        Tìm hiểu thêm
+                    </a>
+                </div>
+            </div>
+
+            <div class="hero-illustration">
+                <div class="floating-card card-1">
+                    <div class="mini-link">
+                        <span class="mini-favicon">📚</span>
+                        <span>Learning Resources</span>
+                    </div>
+                </div>
+                <div class="floating-card card-2">
+                    <div class="mini-link">
+                        <span class="mini-favicon">💼</span>
+                        <span>Work Tools</span>
+                    </div>
+                </div>
+                <div class="floating-card card-3">
+                    <div class="mini-link">
+                        <span class="mini-favicon">🎮</span>
+                        <span>Entertainment</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Features Section -->
+        <section id="features" class="features-section">
+            <h2>Tính năng nổi bật</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">📁</div>
+                    <h3>Tổ chức theo trang</h3>
+                    <p>Tạo nhiều trang để phân loại link theo dự án, chủ đề hoặc mục đích sử dụng.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🏷️</div>
+                    <h3>Gắn thẻ Topic</h3>
+                    <p>Mỗi link có thể gắn nhiều topic để dễ dàng tìm kiếm và lọc.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔗</div>
+                    <h3>Rút gọn URL</h3>
+                    <p>Tự động tạo link ngắn để chia sẻ nhanh chóng với bạn bè.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📝</div>
+                    <h3>Ghi chú chi tiết</h3>
+                    <p>Viết bài mô tả chi tiết cho mỗi link để sau này dễ nhớ.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🌐</div>
+                    <h3>Chia sẻ công khai</h3>
+                    <p>Tạo trang profile công khai hoặc private theo ý muốn.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔍</div>
+                    <h3>Tìm kiếm nhanh</h3>
+                    <p>Tìm kiếm link theo tên, mô tả hoặc lọc theo topic.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>🔗 KLink - Quản lý link của bạn một cách thông minh</p>
+        </footer>
+    </div>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal('loginModal')">&times;</button>
+            <h2>Đăng nhập</h2>
+            <form id="loginForm" onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label for="loginUsername">Tên đăng nhập</label>
+                    <input type="text" id="loginUsername" required placeholder="Nhập tên đăng nhập">
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Mật khẩu</label>
+                    <input type="password" id="loginPassword" required placeholder="Nhập mật khẩu">
+                </div>
+                <div id="loginError" class="error-message"></div>
+                <button type="submit" class="btn btn-primary btn-block">Đăng nhập</button>
+            </form>
+            <p class="modal-footer-text">
+                Chưa có tài khoản? <a href="#" onclick="showRegisterModal()">Đăng ký ngay</a>
+            </p>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div id="registerModal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal('registerModal')">&times;</button>
+            <h2>Đăng ký tài khoản</h2>
+            <form id="registerForm" onsubmit="handleRegister(event)">
+                <div class="form-group">
+                    <label for="regUsername">Tên đăng nhập</label>
+                    <input type="text" id="regUsername" required placeholder="3-30 ký tự, chữ cái, số, _, -"
+                        pattern="[a-zA-Z0-9_-]{3,30}">
+                </div>
+                <div class="form-group">
+                    <label for="regDisplayName">Tên hiển thị</label>
+                    <input type="text" id="regDisplayName" placeholder="Tên của bạn (không bắt buộc)">
+                </div>
+                <div class="form-group">
+                    <label for="regPassword">Mật khẩu</label>
+                    <input type="password" id="regPassword" required placeholder="Tối thiểu 6 ký tự" minlength="6">
+                </div>
+                <div class="form-group">
+                    <label for="regPasswordConfirm">Xác nhận mật khẩu</label>
+                    <input type="password" id="regPasswordConfirm" required placeholder="Nhập lại mật khẩu">
+                </div>
+                <div id="registerError" class="error-message"></div>
+                <button type="submit" class="btn btn-primary btn-block">Đăng ký</button>
+            </form>
+            <p class="modal-footer-text">
+                Đã có tài khoản? <a href="#" onclick="showLoginModal()">Đăng nhập</a>
+            </p>
+        </div>
+    </div>
+
+    <script src="/js/auth.js"></script>
+</body>
+
+</html>
