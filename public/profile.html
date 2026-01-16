@@ -11,6 +11,7 @@
     <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script src="/js/analytics.js"></script>
     <style>
         .profile-app {
             min-height: 100vh;
@@ -914,6 +915,11 @@
 
             teaser.classList.add('expanded');
             header.classList.add('readme-expanded');
+
+            // Track README expand
+            if (window.KLinkAnalytics) {
+                window.KLinkAnalytics.trackReadmeExpand();
+            }
         }
 
         function collapseReadme(e) {
@@ -989,12 +995,22 @@
             const value = document.getElementById('pageFilter').value;
             selectedPageId = value ? parseInt(value) : null;
             renderLinks();
+
+            // Track filter change
+            if (window.KLinkAnalytics) {
+                window.KLinkAnalytics.trackFilterChange('page', value || 'all');
+            }
         }
 
         function filterByTopic() {
             const value = document.getElementById('topicFilter').value;
             selectedTopicId = value ? parseInt(value) : null;
             renderLinks();
+
+            // Track filter change
+            if (window.KLinkAnalytics) {
+                window.KLinkAnalytics.trackFilterChange('topic', value || 'all');
+            }
         }
 
         let searchTimeout;
@@ -1003,6 +1019,11 @@
             searchTimeout = setTimeout(() => {
                 searchQuery = document.getElementById('searchInput').value.toLowerCase();
                 renderLinks();
+
+                // Track search
+                if (window.KLinkAnalytics && searchQuery) {
+                    window.KLinkAnalytics.trackSearch(searchQuery);
+                }
             }, 300);
         }
 
@@ -1099,6 +1120,12 @@
         }
 
         async function openLink(linkId, url) {
+            // Track link click
+            const link = allLinks.find(l => l.id === linkId);
+            if (window.KLinkAnalytics && link) {
+                window.KLinkAnalytics.trackLinkClick(link.title, url);
+            }
+
             try { await fetch(`/u/click/${linkId}`, { method: 'POST' }); } catch { }
             window.open(url, '_blank');
         }

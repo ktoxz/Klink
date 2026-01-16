@@ -1,3 +1,5 @@
+require('dotenv').config();
+
 const express = require('express');
 const session = require('express-session');
 const cookieParser = require('cookie-parser');
@@ -29,11 +31,13 @@ const authRoutes = require('./routes/auth');
 const apiRoutes = require('./routes/api');
 const shortenerRoutes = require('./routes/shortener');
 const publicRoutes = require('./routes/public');
+const analyticsRoutes = require('./routes/analytics');
 
 app.use('/auth', authRoutes);
 app.use('/api', apiRoutes);
 app.use('/s', shortenerRoutes);
 app.use('/u', publicRoutes);
+app.use('/analytics', analyticsRoutes);
 
 // Serve main app
 app.get('/', (req, res) => {
