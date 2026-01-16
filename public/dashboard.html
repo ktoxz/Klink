@@ -5,47 +5,38 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dashboard - KLink</title>
-    <link rel="icon"
-        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔗</text></svg>">
     <link rel="stylesheet" href="/css/style.css">
 </head>
 
 <body>
     <div class="dashboard-container">
         <!-- Sidebar -->
-        <aside class="sidebar" id="sidebar">
+        <aside class="sidebar">
             <div class="sidebar-header">
-                <a href="/" class="logo">
-                    <span class="logo-icon">🔗</span>
-                    <span class="logo-text">KLink</span>
-                </a>
+                <a href="/dashboard" class="logo">🔗 KLink</a>
             </div>
 
             <nav class="sidebar-nav">
                 <div class="nav-section">
                     <div class="nav-section-title">Menu</div>
-                    <button class="nav-item active" data-view="dashboard" onclick="showView('dashboard')">
+                    <a href="/dashboard" class="nav-item active">
                         <span class="nav-item-icon">📊</span>
                         <span>Tổng quan</span>
-                    </button>
-                    <button class="nav-item" data-view="all-links" onclick="showView('all-links')">
+                    </a>
+                    <a href="/links" class="nav-item">
                         <span class="nav-item-icon">🔗</span>
-                        <span>Tất cả links</span>
-                    </button>
-                    <button class="nav-item" data-view="topics" onclick="showView('topics')">
+                        <span>Tất cả Links</span>
+                    </a>
+                    <a href="/topics" class="nav-item">
                         <span class="nav-item-icon">🏷️</span>
                         <span>Topics</span>
-                    </button>
+                    </a>
                 </div>
 
                 <div class="nav-section">
                     <div class="nav-section-title">Trang của bạn</div>
-                    <div class="pages-list" id="pagesList">
-                        <!-- Pages will be loaded here -->
-                    </div>
-                    <button class="add-page-btn" onclick="showAddPageModal()">
-                        + Tạo trang mới
-                    </button>
+                    <div class="pages-list" id="pagesList"></div>
+                    <button class="add-page-btn" onclick="showAddPageModal()">+ Thêm trang mới</button>
                 </div>
             </nav>
 
@@ -57,14 +48,14 @@
                         <div class="user-username" id="userUsername">@user</div>
                     </div>
                     <div class="dropdown">
-                        <button class="btn btn-ghost btn-icon" onclick="toggleDropdown('userDropdown')">⚙️</button>
+                        <button class="btn btn-ghost" onclick="toggleUserMenu()">⋮</button>
                         <div class="dropdown-menu" id="userDropdown">
+                            <a href="#" id="profileLink" target="_blank" class="dropdown-item">
+                                <span>👤</span> Xem trang cá nhân
+                            </a>
                             <button class="dropdown-item" onclick="showSettingsModal()">
                                 <span>⚙️</span> Cài đặt
                             </button>
-                            <a href="#" class="dropdown-item" id="profileLink" target="_blank">
-                                <span>👤</span> Xem trang cá nhân
-                            </a>
                             <div class="dropdown-divider"></div>
                             <button class="dropdown-item danger" onclick="handleLogout()">
                                 <span>🚪</span> Đăng xuất
@@ -78,124 +69,97 @@
         <!-- Main Content -->
         <main class="main-content">
             <header class="main-header">
-                <h1 id="pageTitle">📊 Tổng quan</h1>
+                <h1>📊 Tổng quan</h1>
                 <div class="header-actions">
-                    <div class="search-box">
-                        <input type="text" id="searchInput" placeholder="Tìm kiếm links..." oninput="handleSearch()">
-                    </div>
                     <button class="btn btn-primary" onclick="showAddLinkModal()">
-                        + Thêm Link
+                        <span>+</span> Thêm Link
                     </button>
                 </div>
             </header>
 
             <div class="main-body">
-                <!-- Dashboard View -->
-                <div id="dashboardView" class="view active">
-                    <div class="stats-grid">
-                        <div class="stat-card">
-                            <div class="stat-card-icon">🔗</div>
-                            <div class="stat-card-value" id="statLinks">0</div>
-                            <div class="stat-card-label">Links</div>
+                <div class="dashboard-bento">
+                    <!-- Welcome Card -->
+                    <div class="bento-card bento-welcome">
+                        <div class="welcome-content">
+                            <h2>👋 Xin chào, <span id="welcomeName">User</span>!</h2>
+                            <p>Quản lý và chia sẻ links của bạn một cách dễ dàng</p>
+                            <a href="#" id="welcomeProfileLink" target="_blank" class="btn btn-outline btn-sm">
+                                🔗 Xem trang cá nhân
+                            </a>
                         </div>
-                        <div class="stat-card">
-                            <div class="stat-card-icon">📄</div>
-                            <div class="stat-card-value" id="statPages">0</div>
-                            <div class="stat-card-label">Trang</div>
+                        <div class="welcome-illustration">🚀</div>
+                    </div>
+
+                    <!-- Stats Cards -->
+                    <div class="bento-card bento-stat stat-links">
+                        <div class="stat-icon">🔗</div>
+                        <div class="stat-value" id="statLinks">0</div>
+                        <div class="stat-label">Tổng Links</div>
+                    </div>
+                    <div class="bento-card bento-stat stat-pages">
+                        <div class="stat-icon">📄</div>
+                        <div class="stat-value" id="statPages">0</div>
+                        <div class="stat-label">Trang</div>
+                    </div>
+                    <div class="bento-card bento-stat stat-topics">
+                        <div class="stat-icon">🏷️</div>
+                        <div class="stat-value" id="statTopics">0</div>
+                        <div class="stat-label">Topics</div>
+                    </div>
+                    <div class="bento-card bento-stat stat-clicks">
+                        <div class="stat-icon">👆</div>
+                        <div class="stat-value" id="statClicks">0</div>
+                        <div class="stat-label">Lượt click</div>
+                    </div>
+
+                    <!-- Recent Links -->
+                    <div class="bento-card bento-recent">
+                        <div class="bento-card-header">
+                            <h3>🕐 Links gần đây</h3>
+                            <a href="/links" class="btn btn-ghost btn-sm">Xem tất cả →</a>
                         </div>
-                        <div class="stat-card">
-                            <div class="stat-card-icon">🏷️</div>
-                            <div class="stat-card-value" id="statTopics">0</div>
-                            <div class="stat-card-label">Topics</div>
-                        </div>
-                        <div class="stat-card">
-                            <div class="stat-card-icon">👆</div>
-                            <div class="stat-card-value" id="statClicks">0</div>
-                            <div class="stat-card-label">Lượt click</div>
+                        <div class="recent-links-list" id="recentLinks">
+                            <div class="loading">
+                                <div class="spinner"></div>
+                            </div>
                         </div>
                     </div>
 
-                    <div class="section-header">
-                        <h3>🕐 Links gần đây</h3>
-                    </div>
-                    <div class="links-grid" id="recentLinks">
-                        <!-- Recent links will be loaded here -->
-                    </div>
-
-                    <div class="section-header" style="margin-top: 2rem;">
-                        <h3>🏷️ Các topic của bạn</h3>
-                        <button class="btn btn-sm btn-secondary" onclick="showView('topics')">Xem tất cả</button>
-                    </div>
-                    <div class="topics-quick-view" id="topicsQuickView">
-                        <!-- Topics preview will be loaded here -->
-                    </div>
-                </div>
-
-                <!-- All Links View -->
-                <div id="allLinksView" class="view">
-                    <div class="all-links-layout">
-                        <div class="all-links-sidebar">
-                            <div class="sidebar-section">
-                                <h4>🏷️ Lọc theo Topic</h4>
-                                <div class="topic-filter-list" id="topicsFilter">
-                                    <!-- Topics will be loaded here -->
-                                </div>
-                            </div>
-                            <div class="sidebar-section">
-                                <h4>📄 Lọc theo Trang</h4>
-                                <div class="page-filter-list" id="pagesFilter">
-                                    <!-- Pages will be loaded here -->
-                                </div>
-                            </div>
-                            <div class="sidebar-section stats-mini">
-                                <div class="stat-mini"><span id="filteredCount">0</span> links</div>
-                            </div>
+                    <!-- Quick Topics -->
+                    <div class="bento-card bento-topics">
+                        <div class="bento-card-header">
+                            <h3>🏷️ Topics</h3>
+                            <a href="/topics" class="btn btn-ghost btn-sm">Quản lý →</a>
                         </div>
-                        <div class="all-links-content">
-                            <div class="links-list" id="allLinksGrid">
-                                <!-- All links will be loaded here -->
+                        <div class="quick-topics-grid" id="topicsQuickView">
+                            <div class="loading">
+                                <div class="spinner"></div>
                             </div>
                         </div>
                     </div>
-                </div>
 
-                <!-- Topics View -->
-                <div id="topicsView" class="view">
-                    <div class="topics-page-layout">
-                        <div class="topics-header-bar">
-                            <div class="topics-info">
-                                <h2>🏷️ Quản lý Topics</h2>
-                                <p>Phân loại và tổ chức links của bạn</p>
-                            </div>
-                            <button class="btn btn-primary" onclick="showAddTopicModal()">
-                                + Tạo Topic mới
+                    <!-- Quick Actions -->
+                    <div class="bento-card bento-actions">
+                        <h3>⚡ Thao tác nhanh</h3>
+                        <div class="quick-actions-grid">
+                            <button class="quick-action-btn" onclick="showAddLinkModal()">
+                                <span class="quick-action-icon">➕</span>
+                                <span>Thêm Link</span>
+                            </button>
+                            <button class="quick-action-btn" onclick="showAddPageModal()">
+                                <span class="quick-action-icon">📄</span>
+                                <span>Tạo Trang</span>
+                            </button>
+                            <button class="quick-action-btn" onclick="showAddTopicModal()">
+                                <span class="quick-action-icon">🏷️</span>
+                                <span>Tạo Topic</span>
+                            </button>
+                            <button class="quick-action-btn" onclick="showSettingsModal()">
+                                <span class="quick-action-icon">⚙️</span>
+                                <span>Cài đặt</span>
                             </button>
                         </div>
-                        <div class="topics-table-container">
-                            <table class="topics-table" id="topicsTable">
-                                <thead>
-                                    <tr>
-                                        <th style="width: 50px;">Màu</th>
-                                        <th>Tên Topic</th>
-                                        <th style="width: 100px;">Số links</th>
-                                        <th style="width: 120px;">Thao tác</th>
-                                    </tr>
-                                </thead>
-                                <tbody id="topicsGrid">
-                                    <!-- Topics will be loaded here -->
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Page View -->
-                <div id="pageView" class="view">
-                    <div class="page-view-header">
-                        <div class="page-privacy-badge" id="pagePrivacyBadge">🔒 Private</div>
-                    </div>
-                    <div class="links-grid" id="pageLinksGrid">
-                        <!-- Page links will be loaded here -->
                     </div>
                 </div>
             </div>
@@ -203,64 +167,55 @@
     </div>
 
     <!-- Add Link Modal -->
-    <div id="addLinkModal" class="modal">
+    <div class="modal" id="addLinkModal">
         <div class="modal-content modal-wide">
-            <button class="modal-close" onclick="closeModal('addLinkModal')">&times;</button>
+            <button class="modal-close" onclick="closeModal('addLinkModal')">×</button>
             <h2 id="linkModalTitle">Thêm Link mới</h2>
-            <form id="addLinkForm" onsubmit="handleSaveLink(event)">
+            <form onsubmit="handleSaveLink(event)">
                 <input type="hidden" id="linkId">
                 <div class="form-two-columns">
                     <div class="form-column">
-                        <div class="form-column-title">📝 Thông tin link</div>
+                        <div class="form-column-title">Thông tin Link</div>
                         <div class="form-group">
-                            <label for="linkUrl">URL *</label>
+                            <label>URL *</label>
                             <input type="url" id="linkUrl" required placeholder="https://example.com"
                                 oninput="updateLinkPreview()">
                         </div>
                         <div class="form-group">
-                            <label for="linkTitle">Tiêu đề *</label>
-                            <input type="text" id="linkTitle" required placeholder="Tên của link"
+                            <label>Tiêu đề *</label>
+                            <input type="text" id="linkTitle" required placeholder="Tiêu đề của link"
                                 oninput="updateLinkPreview()">
                         </div>
                         <div class="form-group">
-                            <label for="linkPage">Trang *</label>
-                            <select id="linkPage" required>
-                                <!-- Pages will be loaded here -->
-                            </select>
+                            <label>Mô tả</label>
+                            <textarea id="linkDescription" placeholder="Mô tả ngắn về link này..."
+                                oninput="updateLinkPreview()"></textarea>
                         </div>
                         <div class="form-group">
-                            <label for="linkDescription">Mô tả ngắn</label>
-                            <input type="text" id="linkDescription" placeholder="Mô tả ngắn về link"
-                                oninput="updateLinkPreview()">
-                        </div>
-                        <div class="form-group">
-                            <label>Topics</label>
-                            <div class="topics-select" id="linkTopicsSelect">
-                                <!-- Topics will be loaded here -->
-                            </div>
+                            <label>Ghi chú chi tiết</label>
+                            <textarea id="linkNotes" placeholder="Ghi chú riêng tư, chỉ bạn thấy..."
+                                rows="3"></textarea>
                         </div>
                     </div>
                     <div class="form-column">
-                        <div class="form-column-title">📋 Chi tiết & Preview</div>
+                        <div class="form-column-title">Phân loại & Xem trước</div>
                         <div class="form-group">
-                            <label for="linkArticle">Ghi chú chi tiết</label>
-                            <textarea id="linkArticle" rows="4"
-                                placeholder="Ghi chú hoặc bài viết chi tiết về link này..."></textarea>
+                            <label>Trang</label>
+                            <select id="linkPage"></select>
+                        </div>
+                        <div class="form-group">
+                            <label>Topics (click để chọn)</label>
+                            <div class="topics-select" id="linkTopicsSelect"></div>
                         </div>
                         <div class="form-group">
                             <label class="checkbox-group">
-                                <input type="checkbox" id="linkShortUrl" checked>
-                                <span>Tạo link rút gọn</span>
+                                <input type="checkbox" id="linkCreateShortUrl">
+                                Tạo link rút gọn
                             </label>
                         </div>
-                        <div id="linkShortUrlDisplay" class="short-url-display" style="display: none;">
-                            <input type="text" id="linkShortUrlValue" readonly>
-                            <button type="button" class="btn btn-sm btn-secondary"
-                                onclick="copyShortUrl()">Copy</button>
-                        </div>
                         <div class="link-preview-box">
-                            <h4>👁️ Preview</h4>
-                            <div class="link-preview-content" id="linkPreviewContent">
+                            <h4>Xem trước</h4>
+                            <div class="link-preview-content">
                                 <div class="preview-favicon" id="previewFavicon">🔗</div>
                                 <div class="preview-title" id="previewTitle">Tiêu đề link</div>
                                 <div class="preview-url" id="previewUrl">https://example.com</div>
@@ -270,7 +225,7 @@
                         </div>
                     </div>
                 </div>
-                <div style="margin-top: 1.5rem; display: flex; gap: 0.75rem; justify-content: flex-end;">
+                <div style="margin-top: 1.5rem; text-align: right;">
                     <button type="button" class="btn btn-secondary" onclick="closeModal('addLinkModal')">Hủy</button>
                     <button type="submit" class="btn btn-primary">Lưu Link</button>
                 </div>
@@ -279,57 +234,59 @@
     </div>
 
     <!-- Add Page Modal -->
-    <div id="addPageModal" class="modal">
+    <div class="modal" id="addPageModal">
         <div class="modal-content">
-            <button class="modal-close" onclick="closeModal('addPageModal')">&times;</button>
+            <button class="modal-close" onclick="closeModal('addPageModal')">×</button>
             <h2 id="pageModalTitle">Tạo trang mới</h2>
-            <form id="addPageForm" onsubmit="handleSavePage(event)">
+            <form onsubmit="handleSavePage(event)">
                 <input type="hidden" id="pageId">
                 <div class="form-group">
-                    <label for="pageFormTitle">Tên trang *</label>
-                    <input type="text" id="pageFormTitle" required placeholder="Ví dụ: Work, Learning, Entertainment">
+                    <label>Tên trang *</label>
+                    <input type="text" id="pageName" required placeholder="VD: Công việc, Học tập...">
                 </div>
                 <div class="form-group">
-                    <label for="pageDescription">Mô tả</label>
-                    <input type="text" id="pageDescription" placeholder="Mô tả ngắn về trang này">
+                    <label>Slug (URL)</label>
+                    <input type="text" id="pageSlug" placeholder="vd: cong-viec (để trống sẽ tự tạo)">
+                </div>
+                <div class="form-group">
+                    <label>Mô tả</label>
+                    <textarea id="pageDescription" placeholder="Mô tả về trang này..."></textarea>
                 </div>
                 <div class="form-group">
                     <label class="checkbox-group">
                         <input type="checkbox" id="pagePublic" checked>
-                        <span>Công khai (người khác có thể xem)</span>
+                        Công khai trang này
                     </label>
                 </div>
-                <button type="submit" class="btn btn-primary btn-block">Lưu trang</button>
+                <button type="submit" class="btn btn-primary btn-block">Tạo trang</button>
             </form>
         </div>
     </div>
 
     <!-- Add Topic Modal -->
-    <div id="addTopicModal" class="modal">
+    <div class="modal" id="addTopicModal">
         <div class="modal-content">
-            <button class="modal-close" onclick="closeModal('addTopicModal')">&times;</button>
+            <button class="modal-close" onclick="closeModal('addTopicModal')">×</button>
             <h2 id="topicModalTitle">Tạo Topic mới</h2>
-            <form id="addTopicForm" onsubmit="handleSaveTopic(event)">
+            <form onsubmit="handleSaveTopic(event)">
                 <input type="hidden" id="topicId">
                 <div class="form-group">
-                    <label for="topicName">Tên topic *</label>
-                    <input type="text" id="topicName" required placeholder="Ví dụ: JavaScript, Design, News">
+                    <label>Tên topic *</label>
+                    <input type="text" id="topicName" required placeholder="VD: JavaScript, Design...">
                 </div>
                 <div class="form-group">
                     <label>Màu sắc</label>
-                    <div class="color-picker-container">
-                        <input type="color" id="topicColorPicker" class="color-picker-input" value="#6366f1"
+                    <div class="color-options">
+                        <div class="color-option selected" data-color="#ef4444" style="background: #ef4444;"></div>
+                        <div class="color-option" data-color="#f97316" style="background: #f97316;"></div>
+                        <div class="color-option" data-color="#eab308" style="background: #eab308;"></div>
+                        <div class="color-option" data-color="#22c55e" style="background: #22c55e;"></div>
+                        <div class="color-option" data-color="#06b6d4" style="background: #06b6d4;"></div>
+                        <div class="color-option" data-color="#3b82f6" style="background: #3b82f6;"></div>
+                        <div class="color-option" data-color="#8b5cf6" style="background: #8b5cf6;"></div>
+                        <div class="color-option" data-color="#ec4899" style="background: #ec4899;"></div>
+                        <input type="color" class="color-picker-input" id="topicColorPicker" value="#ef4444"
                             onchange="selectCustomColor(this.value)">
-                        <div class="color-options" id="colorOptions">
-                            <div class="color-option" data-color="#ef4444" style="background: #ef4444;"></div>
-                            <div class="color-option" data-color="#f59e0b" style="background: #f59e0b;"></div>
-                            <div class="color-option" data-color="#22c55e" style="background: #22c55e;"></div>
-                            <div class="color-option" data-color="#3b82f6" style="background: #3b82f6;"></div>
-                            <div class="color-option selected" data-color="#6366f1" style="background: #6366f1;"></div>
-                            <div class="color-option" data-color="#8b5cf6" style="background: #8b5cf6;"></div>
-                            <div class="color-option" data-color="#ec4899" style="background: #ec4899;"></div>
-                            <div class="color-option" data-color="#14b8a6" style="background: #14b8a6;"></div>
-                        </div>
                     </div>
                 </div>
                 <button type="submit" class="btn btn-primary btn-block">Lưu Topic</button>
@@ -338,9 +295,9 @@
     </div>
 
     <!-- Settings Modal -->
-    <div id="settingsModal" class="modal">
-        <div class="modal-content modal-wide" style="max-width: 900px;">
-            <button class="modal-close" onclick="closeModal('settingsModal')">&times;</button>
+    <div class="modal" id="settingsModal">
+        <div class="modal-content modal-wide">
+            <button class="modal-close" onclick="closeModal('settingsModal')">×</button>
             <h2>⚙️ Cài đặt</h2>
 
             <div class="settings-tabs">
@@ -349,90 +306,74 @@
                 <button class="settings-tab" onclick="showSettingsTab('security')">Bảo mật</button>
             </div>
 
-            <!-- Profile Tab -->
-            <div id="settingsProfileTab" class="settings-tab-content active">
+            <div class="settings-tab-content active" id="settingsProfileTab">
                 <div class="settings-two-columns">
                     <div class="settings-column">
-                        <h4 class="settings-column-title">👤 Thông tin cơ bản</h4>
+                        <div class="settings-column-title">Thông tin cơ bản</div>
                         <div class="form-group">
-                            <label for="settingsDisplayName">Tên hiển thị</label>
+                            <label>Tên hiển thị</label>
                             <input type="text" id="settingsDisplayName" placeholder="Tên của bạn">
                         </div>
                         <div class="form-group">
-                            <label for="settingsBio">Tiểu sử</label>
-                            <textarea id="settingsBio" rows="3" placeholder="Giới thiệu ngắn về bạn..."></textarea>
+                            <label>Bio</label>
+                            <textarea id="settingsBio" placeholder="Giới thiệu về bạn..." rows="3"></textarea>
                         </div>
                         <div class="form-group">
-                            <label for="settingsAvatarUrl">URL Avatar</label>
+                            <label>Avatar URL</label>
                             <input type="url" id="settingsAvatarUrl" placeholder="https://example.com/avatar.jpg">
                         </div>
-                        <div class="setting-row">
-                            <div class="setting-info">
-                                <h4>Trang cá nhân công khai</h4>
-                                <p>Cho phép người khác xem trang links của bạn</p>
-                            </div>
-                            <label class="toggle">
-                                <input type="checkbox" id="settingsPublic" checked>
-                                <span class="toggle-slider"></span>
+                        <div class="form-group">
+                            <label class="checkbox-group">
+                                <input type="checkbox" id="settingsPublic">
+                                Công khai trang cá nhân
                             </label>
                         </div>
                     </div>
                     <div class="settings-column">
-                        <h4 class="settings-column-title">🔗 Liên kết mạng xã hội</h4>
+                        <div class="settings-column-title">Liên kết mạng xã hội</div>
                         <div class="social-links-grid">
                             <div class="social-link-input">
                                 <span>🌐</span>
-                                <input type="url" id="socialWebsite" placeholder="Website URL">
+                                <input type="url" id="socialWebsite" placeholder="Website của bạn">
                             </div>
                             <div class="social-link-input">
                                 <span>📘</span>
-                                <input type="text" id="socialFacebook" placeholder="Facebook username">
+                                <input type="url" id="socialFacebook" placeholder="Facebook">
                             </div>
                             <div class="social-link-input">
                                 <span>🐦</span>
-                                <input type="text" id="socialTwitter" placeholder="Twitter username">
+                                <input type="url" id="socialTwitter" placeholder="Twitter / X">
                             </div>
                             <div class="social-link-input">
                                 <span>📸</span>
-                                <input type="text" id="socialInstagram" placeholder="Instagram username">
+                                <input type="url" id="socialInstagram" placeholder="Instagram">
                             </div>
                             <div class="social-link-input">
                                 <span>💼</span>
-                                <input type="text" id="socialLinkedin" placeholder="LinkedIn username">
+                                <input type="url" id="socialLinkedin" placeholder="LinkedIn">
                             </div>
                             <div class="social-link-input">
-                                <span>🐙</span>
-                                <input type="text" id="socialGithub" placeholder="GitHub username">
+                                <span>💻</span>
+                                <input type="url" id="socialGithub" placeholder="GitHub">
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
 
-            <!-- Appearance Tab -->
-            <div id="settingsAppearanceTab" class="settings-tab-content">
+            <div class="settings-tab-content" id="settingsAppearanceTab">
                 <div class="form-group">
                     <label>Màu chủ đạo</label>
-                    <div class="color-picker-container">
-                        <input type="color" id="settingsCoverColor" class="color-picker-input" value="#6366f1">
-                        <div class="color-options">
-                            <div class="color-option" data-color="#6366f1" style="background: #6366f1;"
-                                onclick="selectProfileColor('#6366f1')"></div>
-                            <div class="color-option" data-color="#ef4444" style="background: #ef4444;"
-                                onclick="selectProfileColor('#ef4444')"></div>
-                            <div class="color-option" data-color="#f59e0b" style="background: #f59e0b;"
-                                onclick="selectProfileColor('#f59e0b')"></div>
-                            <div class="color-option" data-color="#22c55e" style="background: #22c55e;"
-                                onclick="selectProfileColor('#22c55e')"></div>
-                            <div class="color-option" data-color="#3b82f6" style="background: #3b82f6;"
-                                onclick="selectProfileColor('#3b82f6')"></div>
-                            <div class="color-option" data-color="#8b5cf6" style="background: #8b5cf6;"
-                                onclick="selectProfileColor('#8b5cf6')"></div>
-                            <div class="color-option" data-color="#ec4899" style="background: #ec4899;"
-                                onclick="selectProfileColor('#ec4899')"></div>
-                            <div class="color-option" data-color="#14b8a6" style="background: #14b8a6;"
-                                onclick="selectProfileColor('#14b8a6')"></div>
-                        </div>
+                    <div class="color-options">
+                        <div class="color-option selected" data-color="#6366f1" style="background: #6366f1;"></div>
+                        <div class="color-option" data-color="#ef4444" style="background: #ef4444;"></div>
+                        <div class="color-option" data-color="#f97316" style="background: #f97316;"></div>
+                        <div class="color-option" data-color="#22c55e" style="background: #22c55e;"></div>
+                        <div class="color-option" data-color="#06b6d4" style="background: #06b6d4;"></div>
+                        <div class="color-option" data-color="#8b5cf6" style="background: #8b5cf6;"></div>
+                        <div class="color-option" data-color="#ec4899" style="background: #ec4899;"></div>
+                        <input type="color" class="color-picker-input" id="settingsCoverColor" value="#6366f1"
+                            onchange="selectProfileColor(this.value)">
                     </div>
                 </div>
                 <div class="form-group">
@@ -458,39 +399,24 @@
                 </div>
             </div>
 
-            <!-- Security Tab -->
-            <div id="settingsSecurityTab" class="settings-tab-content">
+            <div class="settings-tab-content" id="settingsSecurityTab">
                 <div class="form-group">
-                    <label for="currentPassword">Mật khẩu hiện tại</label>
+                    <label>Mật khẩu hiện tại</label>
                     <input type="password" id="currentPassword" placeholder="Nhập mật khẩu hiện tại">
                 </div>
                 <div class="form-group">
-                    <label for="newPassword">Mật khẩu mới</label>
+                    <label>Mật khẩu mới</label>
                     <input type="password" id="newPassword" placeholder="Nhập mật khẩu mới">
                 </div>
                 <div class="form-group">
-                    <label for="confirmPassword">Xác nhận mật khẩu mới</label>
+                    <label>Xác nhận mật khẩu</label>
                     <input type="password" id="confirmPassword" placeholder="Nhập lại mật khẩu mới">
                 </div>
             </div>
 
-            <button class="btn btn-primary btn-block" onclick="saveSettings()" style="margin-top: 1.5rem;">Lưu cài
-                đặt</button>
-        </div>
-    </div>
-
-    <!-- View Link Modal (Article) -->
-    <div id="viewLinkModal" class="modal">
-        <div class="modal-content" style="max-width: 600px;">
-            <button class="modal-close" onclick="closeModal('viewLinkModal')">&times;</button>
-            <h2 id="viewLinkTitle">Link Title</h2>
-            <a href="#" id="viewLinkUrl" target="_blank" style="color: var(--primary); word-break: break-all;">URL</a>
-            <p id="viewLinkDescription" style="margin: 1rem 0; color: var(--gray-600);"></p>
-            <div id="viewLinkTopics" style="margin-bottom: 1rem;"></div>
-            <div id="viewLinkArticle" class="article-preview" style="display: none;"></div>
-            <div style="margin-top: 1rem; display: flex; gap: 0.5rem;">
-                <a id="viewLinkOpen" href="#" target="_blank" class="btn btn-primary">Mở Link</a>
-                <button class="btn btn-secondary" onclick="closeModal('viewLinkModal')">Đóng</button>
+            <div style="margin-top: 1.5rem; text-align: right;">
+                <button type="button" class="btn btn-secondary" onclick="closeModal('settingsModal')">Hủy</button>
+                <button type="button" class="btn btn-primary" onclick="saveSettings()">Lưu cài đặt</button>
             </div>
         </div>
     </div>
@@ -498,6 +424,7 @@
     <!-- Toast Container -->
     <div class="toast-container" id="toastContainer"></div>
 
+    <script src="/js/common.js"></script>
     <script src="/js/dashboard.js"></script>
 </body>
 

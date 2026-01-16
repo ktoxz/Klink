@@ -4,7 +4,7 @@ const cookieParser = require('cookie-parser');
 const path = require('path');
 
 const app = express();
-const PORT = process.env.PORT || 3000;
+const PORT = process.env.PORT || 2989;
 
 // Middleware
 app.use(express.json());
@@ -42,6 +42,18 @@ app.get('/', (req, res) => {
 
 app.get('/dashboard', (req, res) => {
     res.sendFile(path.join(__dirname, 'public', 'dashboard.html'));
+});
+
+app.get('/links', (req, res) => {
+    res.sendFile(path.join(__dirname, 'public', 'links.html'));
+});
+
+app.get('/topics', (req, res) => {
+    res.sendFile(path.join(__dirname, 'public', 'topics.html'));
+});
+
+app.get('/page/:id', (req, res) => {
+    res.sendFile(path.join(__dirname, 'public', 'page.html'));
 });
 
 // Error handling

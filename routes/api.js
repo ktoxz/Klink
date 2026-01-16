@@ -333,6 +333,36 @@ router.get('/links', requireAuth, (req, res) => {
     }
 });
 
+// Get single link by ID
+router.get('/links/:id', requireAuth, (req, res) => {
+    try {
+        const linkId = req.params.id;
+
+        const link = db.prepare(`
+            SELECT l.*, p.title as page_title, p.slug as page_slug
+            FROM links l
+            JOIN pages p ON l.page_id = p.id
+            WHERE l.id = ? AND l.user_id = ?
+        `).get(linkId, req.session.userId);
+
+        if (!link) {
+            return res.status(404).json({ error: 'Link not found' });
+        }
+
+        // Get topics for this link
+        const topics = db.prepare(`
+            SELECT t.* FROM topics t
+            JOIN link_topics lt ON t.id = lt.topic_id
+            WHERE lt.link_id = ?
+        `).all(linkId);
+
+        res.json({ link: { ...link, topics } });
+    } catch (error) {
+        console.error('Get link error:', error);
+        res.status(500).json({ error: 'Failed to get link' });
+    }
+});
+
 // Create link
 router.post('/links', requireAuth, (req, res) => {
     try {
